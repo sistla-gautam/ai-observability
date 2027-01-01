@@ -7,13 +7,26 @@ Shows what your AI coding agent usage costs and where the cost goes. There are t
 
 ## Run it
 
-You need Node 24 or later. There is nothing to install.
+You need:
+
+- **Node 24 or later**, from [nodejs.org](https://nodejs.org/en/download). Check with `node --version`. Ubuntu's own package can be too old: on 24.04, `apt` installs Node 18.
+- **Claude Code**, used at least once on this computer. Without any sessions to read, the dashboard shows zeros. Chats on claude.ai do not count.
+
+It is developed and tested on Ubuntu 24.04. macOS and Windows are untested, and background running and budget notifications work only on Linux.
+
+```bash
+git clone https://github.com/sistla-gautam/ai-observability.git
+```
+
+```bash
+cd ai-observability
+```
 
 ```bash
 npm start
 ```
 
-Open http://127.0.0.1:4317. The server reads `~/.claude/projects` when it starts and again every minute.
+There are no packages to install. Open http://127.0.0.1:4317 on the same computer. The server reads `~/.claude/projects` when it starts and again every minute, so new usage can take a minute to appear. Stop it with Ctrl+C; usage already read is kept.
 
 | Command | What it does |
 |---|---|
@@ -62,7 +75,7 @@ Set a monthly limit on the dashboard, for everything or for one project. A deskt
 Claude Code can also send its usage to the dashboard as it works. That adds the missing background requests, plus lines changed, commits, pull requests, edit decisions, active time and how long requests took. It covers only sessions started after you turn it on, and anything sent while the dashboard is not running is lost.
 
 1. Keep the dashboard running with `npm run schedule serve`.
-2. Add this to `~/.claude/settings.json`:
+2. Add this to `~/.claude/settings.json`. If the file already exists, keep what is in it: add these lines to its `env` block, or add the block beside the other settings.
 
 ```json
 {
