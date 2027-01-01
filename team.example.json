@@ -1,0 +1,15 @@
+{
+  "company": "Example Ltd",
+  "publicUrl": "https://ai.example.com",
+  "listen": { "host": "127.0.0.1", "port": 4318 },
+  "behindProxy": true,
+  "database": "data/team.db",
+  "timeZone": "Asia/Kolkata",
+  "retentionDays": 365,
+  "google": {
+    "clientId": "from Google Cloud",
+    "clientSecret": "from Google Cloud",
+    "domain": "example.com"
+  },
+  "admins": ["you@example.com"]
+}

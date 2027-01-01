@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI coding agent usage</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>AI coding agent usage</h1>
+    <form id="filters">
+      <label>Period
+        <select name="days">
+          <option value="1">Today</option>
+          <option value="7">Last 7 days</option>
+          <option value="30" selected>Last 30 days</option>
+          <option value="90">Last 90 days</option>
+          <option value="all">All time</option>
+        </select>
+      </label>
+      <label>Project
+        <select name="project"><option value="">All projects</option></select>
+      </label>
+    </form>
+  </header>
+  <p id="message" role="status" hidden></p>
+  <main id="report" hidden>
+    <section class="tiles" id="tiles" aria-label="Totals"></section>
+    <p class="note" id="note"></p>
+    <div class="columns">
+      <section class="card"><h3>Last seven days</h3><div id="week"></div></section>
+      <section class="card">
+        <h3>Monthly budget</h3>
+        <div id="budgets"></div>
+        <form id="budget-form">
+          <label>For <select name="project"><option value="">All projects</option></select></label>
+          <label>Limit in USD <input name="limit" type="number" min="1" max="1000000" step="any" required></label>
+          <button>Set budget</button>
+        </form>
+        <p class="error" id="budget-error" role="alert" hidden></p>
+      </section>
+    </div>
+
+    <h2>Cost</h2>
+    <section class="card">
+      <h3>Cost per day</h3>
+      <div class="legend" id="legend"></div>
+      <div id="daily"></div>
+      <details><summary>Show as table</summary><div class="scroll" id="daily-table"></div></details>
+    </section>
+    <div class="columns">
+      <section class="card"><h3>Where the cost comes from</h3><div id="parts"></div></section>
+      <section class="card"><h3>Cost by model</h3><div id="models"></div></section>
+      <section class="card"><h3>Cost by project</h3><div id="projects"></div></section>
+      <section class="card"><h3>Cost by app</h3><div id="apps"></div></section>
+      <section class="card"><h3>Cache writes</h3><div id="cache"></div></section>
+      <section class="card">
+        <h3>The same tokens on another model</h3>
+        <label class="picker">Model <select id="compare"></select></label>
+        <div class="scroll" id="comparison"></div>
+        <p class="hint">An estimate. Another model may need more tokens or more attempts, count tokens differently, or not manage the task at all.</p>
+      </section>
+    </div>
+    <section class="card"><h3>Most expensive sessions</h3><div class="scroll" id="sessions"></div></section>
+
+    <h2>Work</h2>
+    <div class="columns">
+      <section class="card"><h3>Cost by type of work</h3><div id="work"></div></section>
+      <section class="card"><h3>Cost by outcome</h3><div id="outcomes"></div></section>
+      <section class="card full" id="activity-card"><h3>Activity</h3><dl id="activity"></dl></section>
+      <section class="card full">
+        <h3>Cost per result</h3>
+        <div class="scroll" id="per-result"></div>
+        <p class="hint">These measure volume, not quality. A project's whole cost is divided by its commits or pull requests. Lines are known only for sessions that sent telemetry, so only their cost is divided by lines.</p>
+      </section>
+      <section class="card full">
+        <h3>Rework</h3>
+        <div class="scroll" id="rework"></div>
+      </section>
+    </div>
+
+    <h2>Tools and habits</h2>
+    <div class="columns">
+      <section class="card full"><h3>Tool calls</h3><div class="scroll" id="tools"></div></section>
+      <section class="card">
+        <h3>MCP servers</h3>
+        <div class="scroll" id="servers"></div>
+        <p class="hint" id="unused"></p>
+      </section>
+      <section class="card">
+        <h3>Waiting time</h3>
+        <div class="scroll" id="waits"></div>
+      </section>
+      <section class="card"><h3>Cost per request as a session grows</h3><div id="growth"></div></section>
+      <section class="card">
+        <h3>Busiest days and hours</h3>
+        <div id="busy"></div>
+        <details><summary>Show as table</summary><div class="scroll" id="busy-table"></div></details>
+      </section>
+    </div>
+  </main>
+  <div id="tooltip" role="tooltip" hidden></div>
+</body>
+</html>

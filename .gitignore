@@ -1,0 +1,10 @@
+node_modules/
+data/
+.env
+team.json
+.env.*
+*.db*
+*.sqlite*
+*.pem
+*.key
+my-usage.json

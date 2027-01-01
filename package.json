@@ -1,0 +1,17 @@
+{
+  "name": "ai-observability",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cost and usage insights for AI coding agents, from local session data",
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/main.ts serve",
+    "ingest": "node --disable-warning=ExperimentalWarning src/main.ts ingest",
+    "labels": "node --disable-warning=ExperimentalWarning src/main.ts labels",
+    "team": "node --disable-warning=ExperimentalWarning src/team/main.ts serve",
+    "team:backup": "node --disable-warning=ExperimentalWarning src/team/main.ts backup",
+    "schedule": "scripts/schedule.sh",
+    "test": "node --disable-warning=ExperimentalWarning --test"
+  }
+}

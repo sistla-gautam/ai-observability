@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Team AI usage</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/team.js"></script>
+</head>
+<body>
+  <section class="card sign-in" id="sign-in" hidden>
+    <h1>Team AI usage</h1>
+    <p id="problem" class="error" role="alert" hidden></p>
+    <p>Sign in with your work Google account to see your usage.</p>
+    <a class="button" href="/auth/google">Sign in with Google</a>
+  </section>
+  <div id="app" hidden>
+    <header>
+      <h1 id="title">Team AI usage</h1>
+      <form id="filters">
+        <label>Period
+          <select name="days">
+            <option value="1">Today</option>
+            <option value="7">Last 7 days</option>
+            <option value="30" selected>Last 30 days</option>
+            <option value="90">Last 90 days</option>
+            <option value="365">Last 12 months</option>
+          </select>
+        </label>
+        <label id="person-filter" hidden>Person <select name="person"><option value="">Everyone</option></select></label>
+        <label>Project <select name="project"><option value="*">All projects</option></select></label>
+      </form>
+    </header>
+    <nav aria-label="Pages">
+      <button type="button" data-page="usage" aria-current="page">Usage</button>
+      <button type="button" data-page="me">My data and laptops</button>
+      <button type="button" data-page="admin" id="admin-tab" hidden>Admin</button>
+      <button type="button" id="sign-out">Sign out</button>
+    </nav>
+    <p id="message" role="alert" hidden></p>
+
+    <main id="usage">
+      <section class="tiles" id="tiles" aria-label="Totals"></section>
+      <p class="note" id="note"></p>
+      <h2>Claude Code</h2>
+      <p class="note">From Claude Code's own telemetry, at API list prices.</p>
+      <section class="card">
+        <h3>Cost per day</h3>
+        <div class="legend" id="legend"></div>
+        <div id="daily"></div>
+        <details><summary>Show as table</summary><div class="scroll" id="daily-table"></div></details>
+      </section>
+      <div class="columns">
+        <section class="card full" id="people-card" hidden><h3>By person</h3><div class="scroll" id="people"></div></section>
+        <section class="card full">
+          <h3>By project</h3><div class="scroll" id="projects"></div>
+          <p class="hint">A project is a git repository. Commits, pull requests and lines measure volume, not quality.</p>
+        </section>
+        <section class="card"><h3>Where the cost comes from</h3><div id="parts"></div></section>
+        <section class="card"><h3>Cost by model</h3><div id="models"></div></section>
+        <section class="card"><h3>Cost by app</h3><div id="apps"></div></section>
+        <section class="card"><h3>Waiting time</h3><div class="scroll" id="waits"></div></section>
+        <section class="card full"><h3>Activity</h3><dl id="activity"></dl></section>
+        <section class="card full"><h3>Tool calls</h3><div class="scroll" id="tools"></div></section>
+      </div>
+      <div id="other-tools"></div>
+    </main>
+
+    <main id="me" hidden>
+      <section class="card"><h3>What is stored about you</h3><div id="stored"></div></section>
+      <section class="card"><h3>Your laptops</h3><div class="scroll" id="laptops"></div><div id="how-to-connect"></div></section>
+    </main>
+
+    <main id="admin" hidden>
+      <section class="card"><h3>People</h3><div class="scroll" id="access"></div></section>
+      <div class="columns">
+        <section class="card">
+          <h3>Not sending yet</h3>
+          <div id="not-sending"></div>
+          <form id="expected-form">
+            <label>Emails you expect, one per line <textarea name="emails" rows="6"></textarea></label>
+            <button>Save list</button>
+          </form>
+        </section>
+        <section class="card"><h3>Other tools</h3><div id="sources"></div><div class="scroll" id="github"></div></section>
+      </div>
+    </main>
+  </div>
+  <div id="tooltip" role="tooltip" hidden></div>
+</body>
+</html>
